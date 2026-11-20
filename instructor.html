@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="he">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LIFT Circuit Instructor</title>
+<meta name="description" content="מעגל התאוששות של 55 דקות: נשימות, אינפרא אדומה, קרח, שרוולי לחץ, סאונה יבשה ומוביליטי. שלושה מסלולים, שני מתאמנים בכל מסלול.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@300;400;500;700;800&display=swap">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#0a1016; --bg2:#0f1720; --panel:#131d27; --panel2:#1a2634; --line:#2c3d50;
+  --text:#eef3f8; --mute:#a9b8c8; --accent:#5ad1f0; --on-accent:#04222b; --ink:#08121a;
+  --k-welcome:#9db0c4; --k-breath:#8aa9ff; --k-ir:#ff7a59; --k-ice:#5ad1f0; --k-press:#3fd1ae;
+  --k-dry:#f2b441; --k-mob:#b9a8ff; --k-water:#7fb3d3; --k-close:#9db0c4;
+  --r:16px; --font:"Noto Sans Hebrew","Segoe UI",-apple-system,Arial,sans-serif;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#f3f6f9;--bg2:#e8eef4;--panel:#fff;--panel2:#eff3f7;--line:#cfd9e4;--text:#0d1822;--mute:#455669;--accent:#0a7ea0;--on-accent:#fff;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f3f6f9;--bg2:#e8eef4;--panel:#fff;--panel2:#eff3f7;--line:#cfd9e4;--text:#0d1822;--mute:#455669;--accent:#0a7ea0;--on-accent:#fff;color-scheme:light}
+*{box-sizing:border-box}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;font-size:16px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.i{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;top:-60px;inset-inline-start:8px;background:var(--accent);color:var(--on-accent);padding:10px 14px;border-radius:8px;z-index:50}
+.skip:focus{top:8px}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding:44px 0 8px}
+h2.sec{font-size:clamp(24px,4vw,32px);font-weight:800;line-height:1.2;margin-bottom:6px}
+p.lead{color:var(--mute);max-width:62ch;margin-bottom:22px}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:6px}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{font-weight:800;letter-spacing:.12em;font-size:15px}
+.brand span{color:var(--accent)}
+.seg2{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg2 button{border:0;background:transparent;min-height:44px;padding:0 16px;border-radius:999px;font-weight:500;color:var(--mute)}
+.seg2 button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);font-weight:700}
+
+/* hero */
+.hero{padding:56px 0 40px;background:
+  radial-gradient(60% 90% at 88% 0%,color-mix(in srgb,var(--k-ice) 24%,transparent),transparent),
+  radial-gradient(55% 80% at 8% 100%,color-mix(in srgb,var(--k-ir) 18%,transparent),transparent),var(--bg2);
+  border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(44px,10vw,92px);line-height:1;font-weight:800;letter-spacing:.03em;direction:ltr;text-align:right}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .sub{font-size:clamp(18px,2.6vw,24px);margin:16px 0 8px;font-weight:500;max-width:30ch}
+.hero .sub2{color:var(--mute);max-width:56ch;margin-bottom:26px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:28px 0 24px}
+.stat{background:color-mix(in srgb,var(--panel) 80%,transparent);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.stat b{display:block;font-size:30px;font-weight:800;line-height:1.1}
+.stat span{color:var(--mute);font-size:14px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:700;text-decoration:none;color:var(--text);transition:background .2s,transform .2s}
+.btn:hover{background:var(--panel2)}
+.btn.pri{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn[aria-pressed=true]{outline:2px solid var(--accent)}
+.btn.sm{min-height:44px;padding:0 14px;font-size:15px}
+
+/* phases flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:820px){.flow{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.flow{grid-template-columns:1fr}}
+.fcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;border-top:4px solid var(--c)}
+.fcard .t{color:var(--mute);font-size:13px;font-weight:700}
+.fcard h3{font-size:19px;margin:2px 0 6px;display:flex;gap:8px;align-items:center}
+.fcard p{color:var(--mute);font-size:15px}
+
+/* track tabs */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+@media(max-width:640px){.tabs{grid-template-columns:1fr}}
+.tab{text-align:start;background:var(--panel);border:2px solid var(--line);border-radius:var(--r);padding:14px 16px;min-height:76px;transition:border-color .2s,background .2s}
+.tab:hover{background:var(--panel2)}
+.tab[aria-selected=true]{border-color:var(--accent);background:var(--panel2)}
+.tab .n{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.06em;direction:ltr;justify-content:flex-end}
+.tab .h{color:var(--mute);font-size:14px;margin-top:2px}
+.badge{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:14px;flex:none}
+.tpanel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,3vw,28px)}
+.thead{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.thead h3{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:.04em;direction:ltr}
+.tag{color:var(--accent);font-weight:700}
+.pitch{margin:10px 0 18px;max-width:64ch}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+@media(max-width:640px){.two{grid-template-columns:1fr}}
+.box{background:var(--panel2);border-radius:12px;padding:14px 16px}
+.box h4{font-size:15px;margin-bottom:6px}
+.ul li{display:flex;gap:8px;padding:3px 0;color:var(--mute);font-size:15px}
+.ul li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-top:.6em}
+
+/* step rail */
+.rail{position:relative;display:flex;flex-direction:column;gap:14px}
+.step{position:relative;display:grid;grid-template-columns:48px 1fr;gap:14px}
+.step:not(:last-child)::before{content:"";position:absolute;inset-inline-start:23px;top:50px;bottom:-14px;width:2px;background:var(--line)}
+.dot{width:48px;height:48px;border-radius:50%;background:var(--c);color:var(--ink);display:grid;place-items:center;font-size:20px;position:relative;z-index:1}
+.sbody{background:var(--panel2);border-radius:14px;padding:14px 16px;border-inline-start:4px solid var(--c)}
+.step.common .sbody{background:transparent;border:1px dashed var(--line);border-inline-start:4px solid var(--c)}
+.shead{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.shead h4{font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:1px 10px;color:var(--mute);white-space:nowrap}
+.chip.hot{color:var(--text);font-weight:700}
+.sbody p{margin:6px 0 8px}
+.sbody .ul li{font-size:14px}
+.sbody .why{font-size:13px;font-weight:700;color:var(--mute);margin-top:4px}
+
+/* gantt */
+.gt{--lw:96px;container-type:inline-size;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 12px 12px}
+@media(max-width:560px){.gt{--lw:40px}}
+.lane{display:grid;grid-template-columns:var(--lw) 1fr;align-items:center;margin-bottom:8px}
+.lane-l{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding-inline-end:6px}
+.lane-l .nm{direction:ltr;letter-spacing:.04em;font-size:11px}
+@media(max-width:560px){.lane-l .nm{display:none}}
+.lane-t{position:relative;height:50px;background:color-mix(in srgb,var(--line) 35%,transparent);border-radius:8px}
+.axis .lane-t{height:20px;background:none}
+.tick{position:absolute;top:0;transform:translateX(50%);font-size:11px;color:var(--mute)}
+.gs{position:absolute;top:2px;bottom:2px;border:0;border-radius:6px;background:var(--c);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:4px;padding:0 2px;overflow:hidden;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);transition:filter .2s,transform .2s}
+.gs:hover{filter:brightness(1.1)}
+.gs[aria-pressed=true]{outline:3px solid var(--text);outline-offset:1px;z-index:2}
+.gs .t{display:none;overflow:hidden;text-overflow:ellipsis}
+.gs.s .i{display:none}
+@container (min-width:560px){.gs:not(.s) .t{display:inline}}
+.now{position:absolute;top:0;bottom:0;left:0;right:calc(var(--lw) + 12px);pointer-events:none}
+.now i{position:absolute;top:14px;bottom:12px;width:2px;background:var(--text);box-shadow:0 0 0 1px var(--bg)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px;font-size:13px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend b{width:12px;height:12px;border-radius:4px;background:var(--c);display:inline-block}
+.gdetail{margin-top:12px;background:var(--panel2);border-radius:12px;padding:12px 16px;min-height:64px;color:var(--mute)}
+.gdetail strong{color:var(--text)}
+
+/* devices */
+.devs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:860px){.devs{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.devs{grid-template-columns:1fr}}
+.dev{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;border-top:4px solid var(--c)}
+.dev .ic{width:46px;height:46px;border-radius:12px;background:var(--c);color:var(--ink);display:grid;place-items:center;font-size:24px;margin-bottom:10px}
+.dev h3{font-size:19px}
+.dev .tg{color:var(--accent);font-weight:700;font-size:14px;margin-bottom:6px}
+.dev p{color:var(--mute);font-size:15px;margin-bottom:10px}
+.baths{display:flex;gap:6px;margin-bottom:10px}
+.baths span{flex:1;text-align:center;border-radius:10px;padding:6px 2px;font-size:12px;color:var(--ink);font-weight:700;direction:ltr}
+.baths span small{display:block;font-weight:500;font-size:11px;direction:rtl}
+
+/* safety */
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:860px){.rules{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.rules{grid-template-columns:1fr}}
+.rule{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.rule b{display:flex;gap:8px;align-items:center;margin-bottom:2px}
+.note{margin-top:14px;color:var(--mute);font-size:14px}
+footer{margin-top:48px;border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);font-size:14px}
+
+/* instructor */
+#instructor{padding-top:16px}
+.ccslot{position:relative}
+.clockcard{z-index:12;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.cc-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.phase{font-size:20px;font-weight:800}
+.phase-sub{color:var(--mute);font-size:14px}
+.big{font-size:clamp(44px,9vw,68px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1;direction:ltr}
+.big small{font-size:.35em;color:var(--mute);font-weight:500}
+.mbar{height:8px;border-radius:99px;background:var(--line);margin:10px 0;overflow:hidden}
+.mbar i{display:block;height:100%;width:0;background:var(--accent);margin-inline-start:auto}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px}
+.nextsw{margin-top:10px;font-size:15px;color:var(--mute)}
+.nextsw b{color:var(--text)}
+.breathbox{display:flex;align-items:center;gap:20px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:14px}
+.orbwrap{width:120px;height:120px;display:grid;place-items:center;flex:none}
+.orb{width:56px;height:56px;border-radius:50%;background:var(--k-breath);transition:transform .3s linear;box-shadow:0 0 40px color-mix(in srgb,var(--k-breath) 60%,transparent)}
+.bcue{font-size:26px;font-weight:800}
+.ih{margin:28px 0 10px;font-size:22px;font-weight:800}
+.gcards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:900px){.gcards{grid-template-columns:1fr}}
+.gcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;border-top:5px solid var(--c);display:flex;flex-direction:column;gap:8px}
+.gcard.soon{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 45%,transparent);animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 15%,transparent)}}
+.gcard header{display:flex;gap:10px;align-items:center}
+.gcard header h3{font-size:17px;direction:ltr;letter-spacing:.04em}
+.gcard header small{display:block;color:var(--mute);font-size:13px;direction:rtl}
+.gnow{display:flex;gap:12px;align-items:center}
+.gnow .dot{width:44px;height:44px;font-size:22px}
+.gnow .tt{flex:1;min-width:0}
+.lbl{font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.04em}
+.gtitle{font-size:19px;font-weight:800;line-height:1.25}
+.gcount{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;direction:ltr}
+.pbar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--c);width:0;margin-inline-start:auto}
+.gcard .what{font-size:15px}
+.gcard .cue{font-size:14px;color:var(--mute);background:var(--panel2);padding:8px 10px;border-radius:10px}
+.gcard .cue b{color:var(--text)}
+.gcard .nx{font-size:14px;padding-top:6px;border-top:1px solid var(--line)}
+.gcard.soon .nx{font-weight:800}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.bd{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:56px;border-inline-start:5px solid var(--c)}
+.bd .nmx{flex:1;font-weight:700;font-size:15px}
+.bd .oc{font-size:13px;color:var(--mute)}
+.bd.busy .oc{color:var(--text);font-weight:800}
+.ut{display:grid;gap:8px}
+.ur{display:grid;grid-template-columns:130px 1fr 56px;gap:10px;align-items:center;font-size:14px}
+.ur .bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.ur .bar i{display:block;height:100%;background:var(--c);margin-inline-start:auto}
+.ur b{direction:ltr;text-align:start}
+.hint{color:var(--mute);font-size:14px}
+
+/* compact floating banner */
+.clockcard.compact{position:fixed;top:calc(60px + env(safe-area-inset-top,0px));left:0;right:0;margin-inline:auto;width:min(1008px,calc(100% - 32px));display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;padding:8px 12px 10px;border-radius:14px;overflow:hidden}
+.clockcard.compact .cc-top{flex:1;min-width:0;flex-wrap:nowrap;gap:10px}
+.clockcard.compact .cc-top>div:first-child{min-width:0;flex:1}
+.clockcard.compact .phase{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clockcard.compact .phase-sub{display:none}
+.clockcard.compact .big{font-size:28px}
+.clockcard.compact .big small{display:none}
+.clockcard.compact .mbar{position:absolute;inset:auto 0 0 0;height:4px;margin:0;border-radius:0}
+.clockcard.compact .ctrl{flex:none}
+.clockcard.compact .ctrl .btn:not(#bGo){display:none}
+.clockcard.compact #bGo{min-height:44px;padding:0 16px}
+.clockcard.compact .nextsw{flex-basis:100%;margin:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clockcard.compact.alert{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 45%,transparent),0 8px 24px rgba(0,0,0,.35)}
+</style>
+<div dir="rtl" lang="he" id="root">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.7a3.5 3.5 0 0 1 0 6.6M18 14.6c2.2.7 3.5 2.6 3.5 5.4"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M4.9 7l14.2 10M19.1 7 4.9 17M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 17 6-6 6 6M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.2 2-4.2.5 1.6 1.4 2.2 2 2.2 0-3-1-5 1-8z"/></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"/><path d="m5 9 7 1.2L19 9M12 10.2V15l-3.5 6M12 15l3.5 6"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v5M12 17.5v.5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-chevR" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-chevL" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+</svg>
+
+<a class="skip" href="#main">דלג לתוכן</a>
+<div class="sr" id="live" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">LIFT <span>INSTRUCTOR</span></div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ================= INSTRUCTOR ================= -->
+<div id="instructor">
+  <div class="wrap">
+    <div class="ccslot" id="ccslot"><div class="clockcard" id="clockcard">
+      <div class="cc-top">
+        <div>
+          <div class="phase" id="phaseName">לפני תחילת הסשן</div>
+          <div class="phase-sub" id="phaseSub">שני מתאמנים בכל קבוצה. לחצו התחל כשהקבוצה מוכנה.</div>
+        </div>
+        <div class="big" id="bigClock" role="timer" aria-label="זמן שחלף בסשן">00:00 <small>/ 55:00</small></div>
+      </div>
+      <div class="mbar" aria-hidden="true"><i id="mbar"></i></div>
+      <div class="ctrl">
+        <button type="button" class="btn pri" id="bGo"></button>
+        <button type="button" class="btn sm" id="bPrev"><svg class="i" aria-hidden="true"><use href="#i-chevR"/></svg>החלפה קודמת</button>
+        <button type="button" class="btn sm" id="bNext">החלפה הבאה<svg class="i" aria-hidden="true"><use href="#i-chevL"/></svg></button>
+        <button type="button" class="btn sm" id="bBack">30 ש׳ אחורה</button>
+        <button type="button" class="btn sm" id="bFwd">30 ש׳ קדימה</button>
+        <button type="button" class="btn sm" id="bReset"><svg class="i" aria-hidden="true"><use href="#i-reset"/></svg>איפוס</button>
+        <button type="button" class="btn sm" id="bSound" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-vol"/></svg>צליל</button>
+        <button type="button" class="btn sm" id="bSpeed" aria-pressed="false">הדגמה ×20</button>
+      </div>
+      <div class="nextsw" id="nextSw"></div>
+    </div></div>
+
+    <div class="breathbox" id="breathBox" hidden>
+      <div class="orbwrap" aria-hidden="true"><div class="orb" id="orb"></div></div>
+      <div><div class="lbl">קצב נשימה: שאיפה 4 · עצירה 2 · נשיפה 6</div><div class="bcue" id="bcue">שאיפה דרך האף</div></div>
+    </div>
+
+    <h2 class="ih">מפת הסשן</h2>
+    <div id="ganttI"></div>
+    <p class="hint" style="margin-top:8px">לחיצה על שלב קופצת אליו בטיימר.</p>
+
+    <h2 class="ih">הקבוצות</h2>
+    <div class="gcards" id="gcards"></div>
+
+    <h2 class="ih">לוח ציוד</h2>
+    <div class="board" id="board"></div>
+
+    <h2 class="ih">ניצול ציוד במעגל (40 דקות)</h2>
+    <div class="ut" id="util"></div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">LIFT Wellness Center · Recovery Circuit. המידע באתר אינו תחליף לייעוץ רפואי.</div>
+</footer>
+
+<script id="data">
+const TOTAL = 55;                 // דקות בסשן
+const CIRCUIT = [11, 51];         // חלון הרוטציה בין התחנות
+
+const KIND = {
+  welcome:{name:'קבלת פנים והדרכה',short:'פתיחה',icon:'users',tag:'מתחילים נכון',
+    about:'המדריך שואל מה המטרה שלכם היום, משייך אתכם למסלול ועובר איתכם על כללי הזהב. כוס מים ביד לפני שמתחילים.',
+    benefits:['מסלול שמותאם למטרה שלכם היום','הכרת כללי הבטיחות והקצב לפני הכניסה לקרח','התחלה עם הידרציה: 500–750 מ״ל מים לאורך הביקור']},
+  breath:{name:'נשימות משותפות',short:'נשימות',icon:'wind',tag:'ויסות לפני חשיפה',dur:'7 דק׳',
+    about:'סשן נשימה קבוצתי בישיבה. שאיפה דרך האף 4 שניות, עצירה 2, נשיפה ארוכה 6.',
+    benefits:['הורדת קצב ועוררות לפני החום והקור','תרגול הקצב שילווה אתכם באמבטיית הקרח','פתיחה משותפת ושקטה שמכניסה את הקבוצה לאותו קצב']},
+  ir:{name:'סאונה אינפרא אדומה',short:'אינפרא',icon:'sun',tag:'חום עמוק ונעים',dur:'18–20 דק׳',
+    about:'חימום הדרגתי של הגוף בחום עדין, עם הזעה משמעותית ותחושת רוגע.',
+    benefits:['חימום הדרגתי של הגוף והזעה משמעותית','הרפיית שרירים והורדת מתח נפשי ופיזי','הרגעה של מערכת העצבים']},
+  ice:{name:'אמבטיית קרח',short:'קרח',icon:'snow',tag:'שלוש טמפרטורות, שלוש רמות אתגר',dur:'2–3 דק׳ במים',
+    about:'שלוש אמבטיות: 8°C עדינה, 6°C מאוזנת ו-4°C מאתגרת. כל מסלול מקבל את הטמפרטורה שמתאימה לו. נכנסים בנשימה, לא בכוח.',
+    benefits:['כיווץ כלי דם ותחושת הפחתת דלקתיות אחרי מאמץ','אימון ויסות נשימה ועמידות מנטלית תחת אי-נוחות','ערנות ורעננות מיידית']},
+  press:{name:'שרוולי לחץ',short:'לחץ',icon:'up',tag:'ניקוז והרפיית רגליים',dur:'15 דק׳',
+    about:'שרוולים לרגליים שמפעילים לחץ מדורג בגלים. חמש עשרה דקות שבהן רק שוכבים, שותים ונושמים.',
+    benefits:['ניקוז לימפתי והרפיית רגליים','תחושת קלילות אחרי אימון או יום ארוך על הרגליים','זמן שקט לעצימת עיניים והרגעה']},
+  dry:{name:'סאונה יבשה',short:'יבשה',icon:'flame',tag:'חום חזק וזרימת דם',dur:'7–12 דק׳',
+    about:'חום יבש ואינטנסיבי בקבוצה קטנה. יוצאים כשהגוף אומר, לא כשהשעון אומר.',
+    benefits:['הרחבת כלי דם והזרמת דם מוגברת','שחרור והרפיה של השרירים','הזעה ותחושת ניקוי עמוקה']},
+  mob:{name:'מוביליטי ותנועתיות',short:'מוביליטי',icon:'move',tag:'תנועה שמחזירה טווח',dur:'4–7 דק׳',
+    about:'תנועות מוביליטי ומתיחות מונחות על מזרנים. אחרי חום השרירים רפויים וקל יותר להרחיב טווח.',
+    benefits:['החזרת דופק והחימום העדין של הגוף','מתיחה של שרירים חמים אחרי הסאונה','תחושת גוף פתוח ורגוע בסיום']},
+  water:{name:'מים ומעבר',short:'מים',icon:'drop',tag:'הידרציה בין תחנות',
+    about:'דקה או שתיים לשתות, להתנגב ולעבור לתחנה הבאה בלי למהר.',
+    benefits:['השלמת נוזלים בין החשיפות','מעבר רגוע ובטוח בין חום לקור']},
+  close:{name:'סיכום ומים',short:'סיום',icon:'check',tag:'סוגרים נכון',
+    about:'מים עם אלקטרוליטים, סיכום קצר מהמדריך והמלצה להמשך. אחרי הסשן מומלצת ארוחה או שייק עשיר בחלבון.',
+    benefits:['השלמת נוזלים ואלקטרוליטים','ארוחת התאוששות עשירה בחלבון','המלצה אישית לשבוע הקרוב']}
+};
+
+const COMMON = {
+  welcome:{k:'welcome',a:0,b:4,what:'מקבלים פנים, עונים על שאלת המטרה, מתחלקים לשלושה מסלולים ושותים מים.',
+    cue:'שאלו כל מתאמן: מה המטרה שלך היום? חלקו לשלוש קבוצות של שניים. עברו על כללי הזהב. מים ביד.'},
+  breath:{k:'breath',a:4,b:11,what:'כולם יחד בישיבה. שאיפה דרך האף 4 שניות, עצירה 2, נשיפה ארוכה 6.',
+    cue:'מובילים את הקצב בקול. עיניים עצומות, נשימה דרך האף. בסיום מכוונים כל קבוצה לתחנה הראשונה.'},
+  close:{k:'close',a:51,b:55,what:'מים עם אלקטרוליטים, סיכום קצר והמלצה אישית להמשך.',
+    cue:'מים עם אלקטרוליטים, סיכום קצר, המלצה אישית. הציעו ארוחה או שייק עשיר בחלבון.'}
+};
+
+const TRACKS = [
+ {id:'A',slug:'detox',name:'DETOX RESET',he:'ניקוי · רוגע · הפחתת עומס',bath:8,
+  pitch:'למי שהשבוע היה עמוס. חום עמוק, מגע קר קצר ושרוולי לחץ לסיום שקט. מסלול שמאט אתכם ומוריד עומס.',
+  who:['אחרי שבוע עמוס','בתקופות לחץ ומתח','מי שרוצה להאט, להזיע ולהירגע'],
+  edge:['הכי הרבה זמן חום: 20 דקות אינפרא אדומה','קור עדין ב-8°C, 90 שניות','15 דקות שרוולי לחץ לסיום'],
+  segs:[
+   {k:'ir',a:11,b:31,what:'20 דקות בסאונה אינפרא אדומה. חימום הדרגתי, הזעה והרפיה.',cue:'ודאו שתו מים לפני הכניסה. אם יש סחרחורת, יוצאים.'},
+   {k:'ice',a:31,b:34,temp:8,short:'קרח 8°',inTime:'90 שניות במים',what:'אמבטיה עדינה ב-8°C מיד אחרי החום. שאיפה 4 שניות, נשיפה 6.',cue:'ללוות בנשימה. איכות החשיפה חשובה יותר מהזמן.'},
+   {k:'press',a:34,b:49,what:'15 דקות בשרוולי לחץ. שותים מים, עוצמים עיניים ומשחררים.',cue:'בדקו שהשרוולים נוחים. כוס מים בהישג יד.'},
+   {k:'water',a:49,b:51,what:'מים, התנגבות ורגע של שקט לפני הסיכום.',cue:'כוונו למתחם הסיכום.'}
+  ]},
+ {id:'B',slug:'athlete',name:'ATHLETE RECOVERY',he:'התאוששות מיטבית אחרי אימון',bath:6,
+  pitch:'אחרי אימון כוח, ריצה או משחק. תנועה, קור, לחץ וחום בסדר שמחזיר את הגוף למצב עבודה.',
+  who:['אחרי אימון כוח עצים','אחרי ריצה או אימון אירובי ממושך','אחרי משחק או תחרות'],
+  edge:['הכי הרבה מוביליטי: 11 דקות על המזרן','קור מאוזן ב-6°C, 2 דקות','לחץ וחום ברצף לזרימת דם'],
+  segs:[
+   {k:'mob',a:11,b:15,title:'תנועה קלה על המזרן',what:'ארבע דקות של תנועה קלה להחזרת הדופק בהדרגה.',cue:'תנועה עדינה, בלי מאמץ. בדקה האחרונה מכוונים לאמבטיית 6°C.'},
+   {k:'ice',a:15,b:18,temp:6,short:'קרח 6°',inTime:'2 דקות במים',what:'כיווץ כלי דם והפחתת דלקתיות. אמבטיה ב-6°C.',cue:'נשימה דרך האף. יוצאים ברעד קיצוני.'},
+   {k:'press',a:18,b:33,what:'15 דקות שרוולי לחץ: ניקוז לימפתי והרפיית רגליים, גם כמנוחה אחרי הקור.',cue:'מים עם אלקטרוליטים בהישג יד.'},
+   {k:'water',a:33,b:34,what:'שותים ועוברים לסאונה.',cue:'כוונו לסאונה יבשה.'},
+   {k:'dry',a:34,b:44,what:'10 דקות בסאונה יבשה: הרחבת כלי דם והזרמת דם מוגברת.',cue:'עד שניים-שלושה בפנים. יוצאים כשצריך.'},
+   {k:'mob',a:44,b:51,title:'מוביליטי ומתיחות אחרי חום',what:'שבע דקות מוביליטי ומתיחות לשרירים חמים וגמישים.',cue:'להתמקד באזורים שעבדו באימון.'}
+  ]},
+ {id:'C',slug:'resilience',name:'RESILIENCE',he:'חוסן מנטלי · שליטה בנשימה',bath:4,
+  pitch:'המסלול המאתגר ביותר: קור של 4°C מיד אחרי הנשימות, ואז חום ושחרור. מלמד את הגוף להישאר רגוע גם בלחץ.',
+  who:['מתאמנים שמחפשים אתגר מנטלי','מי שרוצה שליטה בנשימה ובמערכת העצבים תחת לחץ'],
+  edge:['הקור הכי חזק: 4°C, 2–3 דקות','פתיחה בקור מיד אחרי הנשימות','סיום ארוך באינפרא אדומה: 18 דקות'],
+  segs:[
+   {k:'ice',a:11,b:15,temp:4,short:'קרח 4°',inTime:'2–3 דקות במים',what:'המשימה: להישאר רגועים, לא להילחם בקור, להאט את קצב הנשימה.',cue:'ללוות בקצב 4-6. לא ללחוץ להישאר. רעד קיצוני = יציאה.'},
+   {k:'mob',a:15,b:20,title:'מנוחה ושיווי משקל על המזרן',what:'חמש דקות של שיווי משקל תרמי ונשימתי, בתנועה עדינה.',cue:'נשימה איטית, מעבר הדרגתי מקור לחום.'},
+   {k:'dry',a:20,b:30,what:'10 דקות בסאונה יבשה: שחרור והרפיה אחרי הקור.',cue:'עד שניים-שלושה בפנים. מים בכניסה.'},
+   {k:'water',a:30,b:31,what:'שותים ועוברים לאינפרא אדומה.',cue:'כוונו לסאונה האינפרא.'},
+   {k:'ir',a:31,b:49,what:'18 דקות אינפרא אדומה: סיום מושלם להרפיית הגוף.',cue:'שקט. אפשר לעצום עיניים.'},
+   {k:'water',a:49,b:51,what:'מים, התנגבות ורגע של שקט לפני הסיכום.',cue:'כוונו למתחם הסיכום.'}
+  ]}
+];
+TRACKS.forEach(t=>{ t.full=[COMMON.welcome,COMMON.breath,...t.segs,COMMON.close]; });
+
+// ציוד שמתאים לקבוצה אחת בכל רגע (שניים-שלושה אנשים / שני שרוולים / מזרנים)
+const EXCLUSIVE = ['ir','dry','press','mob'];
+
+function validate(){
+  const bad=[];
+  TRACKS.forEach(t=>{
+    let cur=CIRCUIT[0];
+    t.segs.forEach(s=>{ if(s.a!==cur) bad.push(t.id+' gap/overlap at '+s.a); cur=s.b; });
+    if(cur!==CIRCUIT[1]) bad.push(t.id+' ends at '+cur);
+  });
+  for(let i=0;i<TRACKS.length;i++) for(let j=i+1;j<TRACKS.length;j++)
+    TRACKS[i].segs.forEach(x=>TRACKS[j].segs.forEach(y=>{
+      if(x.k===y.k && EXCLUSIVE.includes(x.k) && x.a<y.b && y.a<x.b) bad.push(`${x.k}: ${TRACKS[i].id}[${x.a}-${x.b}] vs ${TRACKS[j].id}[${y.a}-${y.b}]`);
+    }));
+  // אמבטיות: קבוצה אחת בקרח בכל רגע (פיקוח צמוד של מדריך אחד)
+  const ice=[]; TRACKS.forEach(t=>t.segs.filter(s=>s.k==='ice').forEach(s=>ice.push([t.id,s.a,s.b])));
+  ice.forEach((x,i)=>ice.slice(i+1).forEach(y=>{ if(x[1]<y[2]&&y[1]<x[2]) bad.push(`ice overlap ${x[0]} ${y[0]}`); }));
+  return bad;
+}
+</script>
+
+<script id="app">
+const $=(s,r=document)=>r.querySelector(s);
+const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;};
+const ico=n=>`<svg class="i" aria-hidden="true" focusable="false"><use href="#i-${n}"/></svg>`;
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+const title=s=>s.title||KIND[s.k].name;
+const shortOf=s=>s.short||KIND[s.k].short;
+const col=k=>`var(--k-${k})`;
+const dur=s=>s.b-s.a;
+
+/* ---------- gantt ---------- */
+function buildGantt(host,onPick){
+  host.innerHTML='';
+  const gt=el('div','gt');
+  const mk=(label,segs)=>{
+    const lane=el('div','lane');
+    lane.append(el('div','lane-l',label));
+    const tr=el('div','lane-t');
+    segs.forEach(s=>{
+      const b=el('button',`gs${dur(s)<4?' s':''}`,`${ico(KIND[s.k].icon)}<span class="t">${shortOf(s)}</span>`);
+      b.type='button';
+      b.style.setProperty('--c',col(s.k));
+      b.style.right=(s.a/TOTAL*100)+'%';
+      b.style.width=(dur(s)/TOTAL*100)+'%';
+      b.setAttribute('aria-pressed','false');
+      b.setAttribute('aria-label',`${title(s)}, דקה ${s.a} עד ${s.b}`);
+      b.title=`${title(s)} · דקה ${s.a}–${s.b}`;
+      b.dataset.k=s.k;
+      b.onclick=()=>{ gt.querySelectorAll('.gs[aria-pressed=true]').forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); onPick(s,b); };
+      tr.append(b);
+    });
+    lane.append(tr); return lane;
+  };
+  const axis=el('div','lane axis');
+  axis.append(el('div','lane-l',''));
+  const at=el('div','lane-t');
+  [0,10,20,30,40,50,55].forEach(m=>{const t=el('span','tick',m);t.style.right=(m/TOTAL*100)+'%';at.append(t);});
+  axis.append(at); gt.append(axis);
+  gt.append(mk('<span>כולם</span>',[COMMON.welcome,COMMON.breath,COMMON.close]));
+  TRACKS.forEach(t=>gt.append(mk(`<span class="badge" style="width:26px;height:26px;font-size:12px">${t.id}</span><span class="nm">${t.name.split(' ')[0]}</span>`,t.segs)));
+  const now=el('div','now'); now.innerHTML='<i style="right:0"></i>'; now.hidden=true; gt.append(now);
+  host.append(gt);
+  const used=[...new Set([...Object.keys(COMMON).map(k=>COMMON[k].k),...TRACKS.flatMap(t=>t.segs.map(s=>s.k))])];
+  host.append(el('div','legend',used.map(k=>`<span style="--c:${col(k)}"><b></b>${KIND[k].name}</span>`).join('')));
+  return {gt,now:now.firstChild,nowWrap:now};
+}
+
+/* ---------- instructor state ---------- */
+const T_END=TOTAL*60;
+const S={t:0,run:false,speed:1,last:0,sound:false,wake:null,lastIdx:{}, timer:null};
+
+function stateAt(tr,t){
+  const f=tr.full;
+  for(let i=0;i<f.length;i++) if(t>=f[i].a*60 && t<f[i].b*60) return {seg:f[i],next:f[i+1]||null,i};
+  return {seg:null,next:null,i:-1};
+}
+function boundaries(){
+  const s=new Set([0,T_END]);
+  TRACKS.forEach(t=>t.full.forEach(x=>{s.add(x.a*60);s.add(x.b*60);}));
+  return [...s].sort((a,b)=>a-b);
+}
+const BOUNDS=boundaries();
+
+let cardRefs=[], boardRefs=[], gI;
+function buildInstructor(){
+  gI=buildGantt($('#ganttI'),(s)=>{S.t=s.a*60;update(true);});
+  gI.nowWrap.hidden=false;
+  const host=$('#gcards'); host.innerHTML=''; cardRefs=[];
+  TRACKS.forEach(t=>{
+    const c=el('article','gcard',`
+      <header><span class="badge">${t.id}</span><div><h3>${t.name}</h3><small>אמבטיית ${t.bath}°C</small></div></header>
+      <div class="gnow"><div class="dot"></div><div class="tt"><div class="lbl">עכשיו</div><div class="gtitle"></div><div class="chips"></div></div><div class="gcount">0:00</div></div>
+      <div class="pbar" aria-hidden="true"><i></i></div>
+      <p class="what"></p>
+      <p class="cue"><b>למדריך:</b> <span></span></p>
+      <div class="nx"></div>`);
+    host.append(c);
+    cardRefs.push({c,dot:$('.dot',c),title:$('.gtitle',c),chips:$('.chips',c),count:$('.gcount',c),bar:$('.pbar i',c),what:$('.what',c),cue:$('.cue span',c),nx:$('.nx',c)});
+  });
+  // לוח ציוד
+  const devs=[['ir','סאונה אינפרא אדומה'],['dry','סאונה יבשה'],['press','שרוולי לחץ'],['mob','מזרני מוביליטי'],...TRACKS.map(t=>['ice:'+t.bath,`אמבטיית קרח ${t.bath}°C`])];
+  const bh=$('#board'); bh.innerHTML=''; boardRefs=[];
+  devs.forEach(([key,name])=>{
+    const k=key.split(':')[0];
+    const d=el('div','bd',`${ico(KIND[k].icon)}<span class="nmx">${name}</span><span class="oc">פנוי</span>`);
+    d.style.setProperty('--c',col(k)); bh.append(d);
+    boardRefs.push({key,k,d,oc:$('.oc',d)});
+  });
+  // ניצול
+  const span=CIRCUIT[1]-CIRCUIT[0];
+  const U=[['ir','סאונה אינפרא',1],['dry','סאונה יבשה',1],['press','שרוולי לחץ',1],['mob','מזרנים',1],['ice','אמבטיות קרח',3]];
+  $('#util').innerHTML=U.map(([k,n,cap])=>{
+    const busy=TRACKS.reduce((a,t)=>a+t.segs.filter(s=>s.k===k).reduce((x,s)=>x+dur(s),0),0);
+    const p=Math.round(busy/(span*cap)*100);
+    return `<div class="ur" style="--c:${col(k)}"><span>${n}</span><div class="bar"><i style="width:${p}%"></i></div><b>${p}%</b></div>`;
+  }).join('')+`<p class="hint">אחוז מתוך 40 דקות המעגל (דקות 11–51). אמבטיות קרח: מתוך שלוש אמבטיות.</p>`;
+}
+
+/* ---------- sound / wake lock ---------- */
+let actx=null;
+function beep(){
+  if(!S.sound) return;
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const o=actx.createOscillator(),g=actx.createGain();
+    o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(actx.destination);
+    o.start();o.stop(actx.currentTime+.25);
+  }catch(e){}
+}
+async function wake(on){
+  try{
+    if(on&&'wakeLock' in navigator){S.wake=await navigator.wakeLock.request('screen');}
+    else if(S.wake){await S.wake.release();S.wake=null;}
+  }catch(e){}
+}
+
+/* ---------- loop ---------- */
+function setRun(on){
+  if(on&&S.t>=T_END) S.t=0;
+  S.run=on; S.last=performance.now();
+  clearInterval(S.timer);
+  if(on) S.timer=setInterval(tick,250);
+  wake(on); update(true);
+}
+function tick(){
+  const now=performance.now();
+  S.t=Math.min(T_END,S.t+(now-S.last)/1000*S.speed);
+  S.last=now;
+  if(S.t>=T_END){S.run=false;clearInterval(S.timer);wake(false);}
+  update(false);
+}
+
+function phaseOf(t){
+  const m=t/60;
+  if(t>=T_END) return ['הסשן הושלם','תודה שהייתם איתנו. מים ואלקטרוליטים לפני היציאה.'];
+  if(m<4) return ['קבלת פנים והדרכה','שאלת מטרה, חלוקה לקבוצות, כללי זהב ומים.'];
+  if(m<11) return ['נשימות משותפות','כולם יחד בישיבה. שאיפה 4 · עצירה 2 · נשיפה 6.'];
+  if(m<51) return ['המעגל','שלוש קבוצות עוברות בין התחנות. עקבו אחרי ההתראות.'];
+  return ['סיכום ומים','אלקטרוליטים, סיכום קצר והמלצה אישית.'];
+}
+
+let saveAt=0, lastKey='';
+function update(force){
+  if($('#instructor').hidden) return;
+  const t=S.t;
+  $('#bigClock').innerHTML=`${fmt(Math.floor(t))} <small>/ ${TOTAL}:00</small>`;
+  $('#mbar').style.width=(t/T_END*100)+'%';
+  const [pn,ps]=phaseOf(t);
+  $('#phaseName').textContent=pn; $('#phaseSub').textContent=ps;
+  gI.now.style.right=(t/T_END*100)+'%';
+  $('#bGo').innerHTML=S.run?`${ico('pause')}השהה`:`${ico('play')}${t>0&&t<T_END?'המשך':'התחל'}`;
+
+  // קבוצות
+  let minRem=Infinity, who=[];
+  const msgs=[];
+  TRACKS.forEach((tr,gi)=>{
+    const st=stateAt(tr,t), R=cardRefs[gi];
+    if(!st.seg){
+      R.title.textContent=t>=T_END?'הסשן הושלם':'ממתינים להתחלה';R.count.textContent='';R.chips.innerHTML='';R.what.textContent='';R.cue.textContent='';R.nx.textContent='';R.bar.style.width='0';
+      R.c.classList.remove('soon'); return;
+    }
+    const s=st.seg, rem=s.b*60-t, total=(s.b-s.a)*60;
+    R.c.style.setProperty('--c',col(s.k));
+    R.dot.innerHTML=ico(KIND[s.k].icon);
+    R.title.textContent=title(s);
+    R.chips.innerHTML=(s.temp?`<span class="chip hot">${s.temp}°C</span>`:'')+(s.inTime?`<span class="chip">${s.inTime}</span>`:'')+`<span class="chip">${dur(s)} דק׳</span>`;
+    R.count.textContent=fmt(rem);
+    R.bar.style.width=Math.min(100,(1-rem/total)*100)+'%';
+    R.what.textContent=s.what; R.cue.textContent=s.cue;
+    const soon=st.next&&rem<=30&&t>0;
+    R.c.classList.toggle('soon',!!soon);
+    R.nx.innerHTML=st.next?(soon?`עוברים עכשיו ל<b>${title(st.next)}</b>${rem>1?` · בעוד ${fmt(rem)}`:''}`:`<span class="lbl">הבא</span> ${title(st.next)} · בעוד ${fmt(rem)}`):'זה השלב האחרון';
+    if(S.lastIdx[tr.id]!==st.i){
+      if(S.lastIdx[tr.id]!==undefined && S.run) msgs.push(`קבוצה ${tr.id}: ${title(s)}`);
+      S.lastIdx[tr.id]=st.i;
+    }
+    if(st.next && rem<minRem-0.5){minRem=rem;who=[`${tr.id} ל${title(st.next)}`];}
+    else if(st.next && Math.abs(rem-minRem)<=1){who.push(`${tr.id} ל${title(st.next)}`);}
+  });
+  $('#clockcard').classList.toggle('alert',TRACKS.some((tr,gi)=>cardRefs[gi].c.classList.contains('soon')));
+  $('#nextSw').innerHTML=isFinite(minRem)&&t>0?`ההחלפה הבאה בעוד <b>${fmt(minRem)}</b>: ${who.join(' · ')}`:'';
+  if(msgs.length){ $('#live').textContent=msgs.join('. '); beep(); }
+
+  // נשימה
+  const bb=$('#breathBox'), inBreath=t>=4*60&&t<11*60;
+  bb.hidden=!inBreath;
+  if(inBreath){
+    const pos=(t-4*60)%12, orb=$('#orb'), cue=$('#bcue');
+    if(pos<4){cue.textContent='שאיפה דרך האף';orb.style.transform='scale(2)';}
+    else if(pos<6){cue.textContent='עצירה';}
+    else{cue.textContent='נשיפה ארוכה';orb.style.transform='scale(1)';}
+  }
+
+  // לוח ציוד
+  boardRefs.forEach(B=>{
+    const occ=TRACKS.filter(tr=>{const s=stateAt(tr,t).seg;return s&&s.k===B.k&&(B.k!=='ice'||tr.bath===+B.key.split(':')[1]);}).map(tr=>tr.id);
+    B.d.classList.toggle('busy',occ.length>0);
+    B.oc.textContent=occ.length?'קבוצה '+occ.join(', '):'פנוי';
+  });
+
+  const nowSec=Math.floor(t);
+  if(force||nowSec!==lastKey){lastKey=nowSec; try{ if(performance.now()-saveAt>1000||force){saveAt=performance.now();localStorage.setItem('lift-circuit',JSON.stringify({t:S.t,run:S.run,ts:Date.now(),speed:S.speed}));} }catch(e){} }
+}
+
+function jump(dir){
+  const t=S.t, eps=1;
+  let target;
+  if(dir>0) target=BOUNDS.find(b=>b>t+eps);
+  else target=[...BOUNDS].reverse().find(b=>b<t-3);
+  S.t=target==null?(dir>0?T_END:0):target; update(true);
+}
+
+/* ---------- compact banner on scroll ---------- */
+let ccCompact=false;
+function setCompact(on){
+  const card=$('#clockcard'), slot=$('#ccslot');
+  if(on===ccCompact) return;
+  if(on){ slot.style.minHeight=card.offsetHeight+'px'; }
+  ccCompact=on; card.classList.toggle('compact',on);
+}
+function initCompact(){
+  const card=$('#clockcard'), slot=$('#ccslot');
+  let ticking=false;
+  const onScroll=()=>{
+    if(ticking) return; ticking=true;
+    requestAnimationFrame(()=>{
+      ticking=false;
+      const y=window.scrollY||document.documentElement.scrollTop;
+      if(!ccCompact && y>140) setCompact(true);
+      else if(ccCompact && y<30) setCompact(false);
+    });
+  };
+  window.addEventListener('scroll',onScroll,{passive:true});
+  if('ResizeObserver' in window){
+    new ResizeObserver(()=>{ if(!ccCompact) slot.style.minHeight=card.offsetHeight+'px'; }).observe(card);
+  }
+  onScroll();
+}
+
+function initInstructor(){
+  buildInstructor();
+  initCompact();
+  $('#bGo').onclick=()=>setRun(!S.run);
+  $('#bNext').onclick=()=>jump(1);
+  $('#bPrev').onclick=()=>jump(-1);
+  $('#bBack').onclick=()=>{S.t=Math.max(0,S.t-30);update(true);};
+  $('#bFwd').onclick=()=>{S.t=Math.min(T_END,S.t+30);update(true);};
+  $('#bReset').onclick=()=>{setRun(false);S.t=0;S.lastIdx={};update(true);};
+  $('#bSound').onclick=e=>{S.sound=!S.sound;e.currentTarget.setAttribute('aria-pressed',S.sound);if(S.sound)beep();};
+  $('#bSpeed').onclick=e=>{S.speed=S.speed===1?20:1;e.currentTarget.setAttribute('aria-pressed',S.speed>1);S.last=performance.now();};
+  try{
+    const sv=JSON.parse(localStorage.getItem('lift-circuit')||'null');
+    if(sv && Date.now()-sv.ts<2*3600*1000 && sv.t>0 && sv.t<T_END){
+      S.t=sv.t+(sv.run?(Date.now()-sv.ts)/1000*(sv.speed||1):0);
+      S.t=Math.min(T_END,S.t);
+      if(sv.run&&S.t<T_END) setRun(true);
+    }
+  }catch(e){}
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&S.run) wake(true); });
+  update(true);
+}
+
+
+initInstructor();
+</script>
+</div>

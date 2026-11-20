@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="he">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LIFT Recovery Circuit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: one column hub. Three entry cards on top, then the product facts, equipment load and open questions. */
+:root{
+  color-scheme: dark;
+  --bg:#0a1016; --bg2:#0f1720; --panel:#131d27; --panel2:#1a2634; --line:#2c3d50;
+  --text:#eef3f8; --mute:#a9b8c8; --accent:#5ad1f0; --on-accent:#04222b; --ink:#08121a;
+  --k-ir:#ff7a59; --k-ice:#5ad1f0; --k-press:#3fd1ae; --k-dry:#f2b441; --k-mob:#b9a8ff;
+  --font:"Noto Sans Hebrew","Segoe UI",-apple-system,Arial,sans-serif;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){--bg:#f3f6f9;--bg2:#e8eef4;--panel:#fff;--panel2:#eff3f7;--line:#cfd9e4;--text:#0d1822;--mute:#455669;--accent:#0a7ea0;--on-accent:#fff;color-scheme:light}
+}
+:root[data-theme="light"]{--bg:#f3f6f9;--bg2:#e8eef4;--panel:#fff;--panel2:#eff3f7;--line:#cfd9e4;--text:#0d1822;--mute:#455669;--accent:#0a7ea0;--on-accent:#fff;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;font-size:16px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:960px;margin:0 auto;padding-block:40px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:13px;letter-spacing:.12em;color:var(--accent);font-weight:700}
+h1{font-size:clamp(40px,9vw,76px);font-weight:800;line-height:1;letter-spacing:.03em;direction:ltr;text-align:right;margin:6px 0 12px}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{color:var(--mute);max-width:60ch}
+h2{font-size:clamp(22px,4vw,28px);font-weight:800;margin:44px 0 6px}
+.sub{color:var(--mute);margin-bottom:16px;max-width:62ch}
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+@media(max-width:760px){.links{grid-template-columns:1fr}}
+.lk{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:16px;padding:18px}
+.lk h3{font-size:20px}
+.lk p{color:var(--mute);font-size:15px;flex:1}
+.acc{align-self:flex-start;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--panel2);border:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--accent);color:var(--on-accent);margin-top:4px}
+.btn:hover{filter:brightness(1.08)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-size:30px;font-weight:800;line-height:1.1}
+.stat span{color:var(--mute);font-size:14px}
+.tbl{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+table{width:100%;border-collapse:collapse;min-width:560px;font-size:15px}
+th,td{padding:12px 14px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-size:13px;font-weight:700}
+tr:last-child td{border-bottom:0}
+td b{white-space:nowrap}
+.ut{display:grid;gap:10px}
+.ur{display:grid;grid-template-columns:130px 1fr 52px;gap:12px;align-items:center;font-size:15px}
+.ur .bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.ur .bar i{display:block;height:100%;background:var(--c);margin-inline-start:auto}
+.ur b{direction:ltr;text-align:start}
+.note{color:var(--mute);font-size:14px;margin-top:10px}
+.q{display:grid;gap:10px}
+.q li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:2px}
+.q li b{font-size:16px}
+.q li span{color:var(--mute);font-size:15px}
+.tag{font-size:12px;font-weight:700;color:var(--mute)}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;color:var(--mute);font-size:14px}
+</style>
+
+<div dir="rtl" lang="he">
+<div class="wrap">
+  <div class="eyebrow">LIFT WELLNESS CENTER</div>
+  <h1>RECOVERY <em>CIRCUIT</em></h1>
+  <p class="lead">מעגל התאוששות של 55 דקות לשישה מתאמנים בו-זמנית, בשלושה מסלולים. כאן שלושת חלקי המוצר ותמונת מצב קצרה.</p>
+
+  <div class="links">
+    <div class="lk" style="--c:var(--k-ice)">
+      <span class="acc">ציבורי</span>
+      <h3>האתר ללקוחות</h3>
+      <p>המוצר כפי שהלקוח רואה אותו: המסלולים, התחנות והיתרונות של כל אחת.</p>
+      <a class="btn" href="customer.html">פתיחה</a>
+    </div>
+    <div class="lk" style="--c:var(--k-press)">
+      <span class="acc">ציבורי</span>
+      <h3>סשן עצמאי</h3>
+      <p>הלקוח בוחר פרוטוקול ומריץ אותו לבד עם טיימר, ספירה לאחור ב-10 השניות האחרונות ופעמון מעבר.</p>
+      <a class="btn" href="customer.html#solo">פתיחה</a>
+    </div>
+    <div class="lk" style="--c:var(--k-ir)">
+      <span class="acc">למדריכים</span>
+      <h3>מצב מדריך</h3>
+      <p>טיימר ראשי לכל הסשן, מעבר בין תחנות לכל קבוצה, התראות החלפה, לוח ציוד וניצול.</p>
+      <a class="btn" href="instructor.html">פתיחה</a>
+    </div>
+  </div>
+
+  <h2>המוצר בקצרה</h2>
+  <div class="stats">
+    <div class="stat"><b>55</b><span>דקות</span></div>
+    <div class="stat"><b>3</b><span>מסלולים במקביל</span></div>
+    <div class="stat"><b>6</b><span>תחנות</span></div>
+    <div class="stat"><b>6</b><span>מתאמנים, שניים בכל מסלול</span></div>
+  </div>
+  <p class="note">מבנה: דקות 0–4 קבלת פנים, 4–11 נשימות משותפות, 11–51 מעגל תחנות, 51–55 סיכום ומים.</p>
+
+  <h2>שלושת המסלולים</h2>
+  <p class="sub">כל מסלול משתמש באמבטיית קרח משלו, מהעדינה לחזקה. אף תחנה לא תפוסה בשתי קבוצות באותו רגע.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>מסלול</th><th>קרח</th><th>רצף (דקות מתחילת הסשן)</th></tr></thead>
+    <tbody>
+      <tr><td><b>A · DETOX RESET</b><br><span class="tag">ניקוי ורוגע</span></td><td>8°C</td><td>אינפרא 11–31 · קרח 31–34 · שרוולי לחץ 34–49 · מים 49–51</td></tr>
+      <tr><td><b>B · ATHLETE RECOVERY</b><br><span class="tag">אחרי אימון</span></td><td>6°C</td><td>מוביליטי 11–15 · קרח 15–18 · לחץ 18–33 · סאונה יבשה 34–44 · מוביליטי 44–51</td></tr>
+      <tr><td><b>C · RESILIENCE</b><br><span class="tag">חוסן ונשימה</span></td><td>4°C</td><td>קרח 11–15 · מזרן 15–20 · סאונה יבשה 20–30 · אינפרא 31–49</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>ניצול הציוד</h2>
+  <p class="sub">אחוז מתוך 40 דקות המעגל (דקות 11–51), לפי הלו"ז הנוכחי.</p>
+  <div class="ut">
+    <div class="ur" style="--c:var(--k-ir)"><span>סאונה אינפרא</span><div class="bar"><i style="width:95%"></i></div><b>95%</b></div>
+    <div class="ur" style="--c:var(--k-press)"><span>שרוולי לחץ</span><div class="bar"><i style="width:75%"></i></div><b>75%</b></div>
+    <div class="ur" style="--c:var(--k-dry)"><span>סאונה יבשה</span><div class="bar"><i style="width:50%"></i></div><b>50%</b></div>
+    <div class="ur" style="--c:var(--k-mob)"><span>מזרנים</span><div class="bar"><i style="width:40%"></i></div><b>40%</b></div>
+    <div class="ur" style="--c:var(--k-ice)"><span>אמבטיות קרח (3)</span><div class="bar"><i style="width:8%"></i></div><b>8%</b></div>
+  </div>
+  <p class="note">הסאונה היבשה והמזרנים פנויים לחלק מהזמן. אפשר לנצל אותם להרחבת הסשן או לקבוצה נוספת, אם נרצה.</p>
+
+  <h2>מה צריך לאשר במתחם</h2>
+  <p class="sub">אלה הנחות שהלו"ז בנוי עליהן. אם אחת מהן לא נכונה, צריך לשנות את הסדר.</p>
+  <ul class="q">
+    <li><b>סאונת האינפרא מכילה שניים</b><span>הנחה. אם היא מכילה אחד, קבוצה צריכה להתפצל.</span></li>
+    <li><b>אמבטיית קרח מכילה שניים</b><span>הנחה. אחרת הם נכנסים לסירוגין, וצריך עוד דקה או שתיים לכל קבוצה.</span></li>
+    <li><b>שני שרוולי לחץ הם שני מתאמנים</b><span>הנחה. זה מה שמגביל את הסשן לשישה.</span></li>
+    <li><b>משכי התחנות</b><span>הנחה בתוך הטווחים שהוגדרו: אינפרא 20 ו-18 דקות, סאונה יבשה 10, שרוולי לחץ 15, נשימות 7.</span></li>
+    <li><b>ניסוחי היתרונות</b><span>כלליים ושמרניים. כדאי לעבור עליהם לפני שהאתר מגיע ללקוחות.</span></li>
+  </ul>
+
+  <h2>הצעד הבא</h2>
+  <p class="sub">הרצה אחת עם מדריך ושישה מתאמנים, כדי לבדוק את המעברים ואת ההנחות למעלה.</p>
+
+  <footer>LIFT Wellness Center · Recovery Circuit. קוד פתוח: <a href="https://github.com/basebyraz/lift-recovery-circuit">GitHub</a></footer>
+</div>
+</div>
