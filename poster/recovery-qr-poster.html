@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIFT Recovery Poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Heebo:wght@400;500;800;900&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  /* A4 recovery-space sign. Default = black. Add ?light to the URL for the ink-saving white version. */
+  @page { size: A4; margin: 0; }
+  :root { --bg:#0b0b0b; --fg:#ffffff; --mute:#9a9a9a; --line:#3a3a3a; --qrbg:#ffffff; --qrfg:#0b0b0b; }
+  .light { --bg:#ffffff; --fg:#0b0b0b; --mute:#5c5c5c; --line:#cfcfcf; --qrbg:#ffffff; --qrfg:#0b0b0b; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:#777; }
+  body { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+
+  .page {
+    width:210mm; height:297mm; margin:0 auto; overflow:hidden; position:relative;
+    background:var(--bg); color:var(--fg);
+    padding:17mm 16mm 13mm;
+    display:flex; flex-direction:column; align-items:center;
+    font-family:"Heebo", "Noto Sans Hebrew", Arial, sans-serif;
+  }
+  @media print { html, body { background:none; } .page { margin:0; } }
+
+  .logo { width:46mm; height:auto; display:block; fill:var(--fg); }
+
+  .eyebrow {
+    margin-top:9mm; display:flex; align-items:center; gap:4mm; direction:ltr;
+    font:700 3.3mm/1 "Inter", sans-serif; letter-spacing:.55em; color:var(--mute); text-transform:uppercase;
+  }
+  .eyebrow::before, .eyebrow::after { content:""; width:14mm; height:.3mm; background:var(--line); }
+  .eyebrow span { margin-right:-.55em; }
+
+  h1 {
+    margin:4.5mm 0 0; direction:ltr; text-align:center;
+    font:400 27mm/.9 "Anton", "Impact", sans-serif; letter-spacing:.01em; text-transform:uppercase;
+  }
+  h1 .r { display:block; font-size:21.6mm; letter-spacing:.13em; margin-right:-.13em; }
+
+  .msg { margin-top:8mm; text-align:center; }
+  .msg b { display:block; font-weight:900; font-size:8.4mm; line-height:1.15; letter-spacing:-.01em; }
+  .msg p { margin:2.4mm 0 0; font-weight:400; font-size:4.9mm; line-height:1.4; color:var(--mute); }
+
+  .scan { margin-top:auto; display:flex; flex-direction:column; align-items:center; }
+  .qrbox { position:relative; width:100mm; height:100mm; padding:6mm; background:var(--qrbg); border-radius:3mm; }
+  .light .qrbox { outline:.5mm solid var(--fg); outline-offset:3mm; }
+  .qr { width:100%; height:100%; display:block; fill:var(--qrfg); }
+  .pointer { width:7mm; height:auto; display:block; fill:var(--fg); margin-bottom:3.5mm; }
+  .cta {
+    margin-top:5.5mm; display:flex; align-items:center; gap:3.5mm;
+    font-weight:800; font-size:5.4mm; letter-spacing:.02em;
+  }
+  .cta .en { direction:ltr; font:700 3.6mm/1 "Inter", sans-serif; letter-spacing:.4em; color:var(--mute); }
+  .cta i { width:1.3mm; height:1.3mm; border-radius:50%; background:var(--mute); }
+
+  .foot {
+    width:100%; margin-top:10mm; padding-top:4.5mm; border-top:.3mm solid var(--line);
+    display:flex; justify-content:space-between; direction:ltr;
+    font:700 3mm/1 "Inter", sans-serif; letter-spacing:.28em; color:var(--mute); text-transform:uppercase;
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <svg class="logo" viewBox="0 0 747 463" role="img" aria-label="LIFT">
+    <path d="M0 154H88V373H191V463H0Z"/>
+    <path d="M313 0L108 307H225V463H313Z"/>
+    <path d="M343 154H527V235H431V271H490V345H431V463H343Z"/>
+    <path d="M555 154H747V235H695V463H607V235H555Z"/>
+  </svg>
+
+  <div class="eyebrow"><span>Recovery Space</span></div>
+
+  <h1>Recovery<span class="r">Protocols</span></h1>
+
+  <div class="msg">
+    <b>סרקו להסבר על חלל הריקאברי</b>
+    <p>קרח, סאונה, אינפרא ולחץ: מה עושים, באיזה סדר ולמה.</p>
+  </div>
+
+  <div class="scan">
+    <svg class="pointer" viewBox="0 0 200 150" aria-hidden="true"><path d="M0 0H200L100 150Z"/></svg>
+    <div class="qrbox"><svg class="qr" viewBox="0 0 41 41" shape-rendering="crispEdges" aria-label="QR"><path d="M0 0h7v1h-7zM8 0h2v1h-2zM11 0h1v1h-1zM13 0h1v1h-1zM16 0h1v1h-1zM18 0h1v1h-1zM22 0h1v1h-1zM24 0h1v1h-1zM26 0h1v1h-1zM30 0h1v1h-1zM34 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM15 1h1v1h-1zM17 1h3v1h-3zM23 1h4v1h-4zM30 1h1v1h-1zM34 1h1v1h-1zM40 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h6v1h-6zM16 2h1v1h-1zM18 2h1v1h-1zM21 2h1v1h-1zM23 2h3v1h-3zM31 2h2v1h-2zM34 2h1v1h-1zM36 2h3v1h-3zM40 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM11 3h2v1h-2zM14 3h1v1h-1zM16 3h4v1h-4zM22 3h3v1h-3zM28 3h2v1h-2zM31 3h2v1h-2zM34 3h1v1h-1zM36 3h3v1h-3zM40 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h3v1h-3zM13 4h1v1h-1zM15 4h2v1h-2zM18 4h3v1h-3zM22 4h3v1h-3zM28 4h1v1h-1zM31 4h2v1h-2zM34 4h1v1h-1zM36 4h3v1h-3zM40 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM14 5h5v1h-5zM26 5h1v1h-1zM30 5h1v1h-1zM34 5h1v1h-1zM40 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM34 6h7v1h-7zM11 7h2v1h-2zM15 7h1v1h-1zM18 7h2v1h-2zM21 7h1v1h-1zM26 7h2v1h-2zM30 7h3v1h-3zM1 8h1v1h-1zM6 8h3v1h-3zM10 8h2v1h-2zM16 8h2v1h-2zM24 8h4v1h-4zM29 8h1v1h-1zM32 8h2v1h-2zM39 8h2v1h-2zM3 9h3v1h-3zM8 9h2v1h-2zM13 9h3v1h-3zM17 9h3v1h-3zM23 9h1v1h-1zM25 9h1v1h-1zM27 9h1v1h-1zM31 9h1v1h-1zM35 9h2v1h-2zM39 9h1v1h-1zM1 10h12v1h-12zM18 10h7v1h-7zM27 10h2v1h-2zM32 10h5v1h-5zM0 11h1v1h-1zM2 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM11 11h3v1h-3zM16 11h1v1h-1zM19 11h3v1h-3zM31 11h3v1h-3zM36 11h2v1h-2zM40 11h1v1h-1zM0 12h4v1h-4zM5 12h3v1h-3zM9 12h6v1h-6zM17 12h3v1h-3zM23 12h2v1h-2zM32 12h1v1h-1zM34 12h2v1h-2zM39 12h2v1h-2zM3 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM11 13h2v1h-2zM16 13h2v1h-2zM19 13h1v1h-1zM26 13h1v1h-1zM31 13h7v1h-7zM40 13h1v1h-1zM0 14h1v1h-1zM4 14h3v1h-3zM13 14h1v1h-1zM17 14h3v1h-3zM21 14h1v1h-1zM23 14h2v1h-2zM26 14h3v1h-3zM30 14h1v1h-1zM32 14h2v1h-2zM38 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM4 15h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM12 15h1v1h-1zM15 15h1v1h-1zM19 15h2v1h-2zM22 15h2v1h-2zM28 15h1v1h-1zM33 15h1v1h-1zM36 15h3v1h-3zM0 16h1v1h-1zM3 16h1v1h-1zM5 16h3v1h-3zM10 16h2v1h-2zM13 16h1v1h-1zM16 16h2v1h-2zM19 16h2v1h-2zM22 16h8v1h-8zM33 16h1v1h-1zM35 16h1v1h-1zM37 16h2v1h-2zM40 16h1v1h-1zM1 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM14 17h2v1h-2zM18 17h2v1h-2zM23 17h1v1h-1zM27 17h2v1h-2zM31 17h1v1h-1zM33 17h6v1h-6zM40 17h1v1h-1zM2 18h1v1h-1zM6 18h1v1h-1zM13 18h1v1h-1zM16 18h1v1h-1zM19 18h1v1h-1zM23 18h5v1h-5zM29 18h1v1h-1zM31 18h1v1h-1zM34 18h5v1h-5zM40 18h1v1h-1zM0 19h2v1h-2zM4 19h2v1h-2zM8 19h1v1h-1zM10 19h1v1h-1zM14 19h2v1h-2zM20 19h1v1h-1zM23 19h1v1h-1zM26 19h3v1h-3zM30 19h1v1h-1zM32 19h2v1h-2zM36 19h2v1h-2zM39 19h1v1h-1zM1 20h9v1h-9zM15 20h2v1h-2zM19 20h4v1h-4zM24 20h1v1h-1zM28 20h1v1h-1zM30 20h1v1h-1zM32 20h1v1h-1zM38 20h3v1h-3zM3 21h1v1h-1zM7 21h2v1h-2zM10 21h2v1h-2zM13 21h3v1h-3zM17 21h1v1h-1zM19 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM27 21h1v1h-1zM30 21h2v1h-2zM35 21h2v1h-2zM0 22h3v1h-3zM4 22h3v1h-3zM9 22h2v1h-2zM13 22h2v1h-2zM16 22h2v1h-2zM20 22h2v1h-2zM24 22h7v1h-7zM32 22h2v1h-2zM35 22h1v1h-1zM37 22h1v1h-1zM1 23h4v1h-4zM7 23h2v1h-2zM11 23h6v1h-6zM18 23h5v1h-5zM24 23h1v1h-1zM26 23h1v1h-1zM28 23h1v1h-1zM30 23h3v1h-3zM34 23h1v1h-1zM36 23h1v1h-1zM40 23h1v1h-1zM2 24h1v1h-1zM6 24h2v1h-2zM9 24h2v1h-2zM14 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM28 24h1v1h-1zM32 24h1v1h-1zM34 24h2v1h-2zM37 24h1v1h-1zM39 24h2v1h-2zM2 25h1v1h-1zM4 25h2v1h-2zM12 25h1v1h-1zM14 25h4v1h-4zM21 25h3v1h-3zM25 25h1v1h-1zM27 25h2v1h-2zM30 25h2v1h-2zM34 25h4v1h-4zM39 25h2v1h-2zM1 26h2v1h-2zM5 26h4v1h-4zM12 26h4v1h-4zM18 26h2v1h-2zM21 26h1v1h-1zM27 26h1v1h-1zM29 26h2v1h-2zM32 26h2v1h-2zM1 27h1v1h-1zM4 27h1v1h-1zM9 27h2v1h-2zM15 27h1v1h-1zM17 27h6v1h-6zM27 27h1v1h-1zM30 27h2v1h-2zM35 27h6v1h-6zM0 28h4v1h-4zM6 28h1v1h-1zM8 28h1v1h-1zM12 28h1v1h-1zM14 28h1v1h-1zM17 28h1v1h-1zM20 28h1v1h-1zM23 28h1v1h-1zM25 28h3v1h-3zM29 28h1v1h-1zM31 28h2v1h-2zM35 28h1v1h-1zM37 28h2v1h-2zM0 29h1v1h-1zM2 29h2v1h-2zM7 29h1v1h-1zM9 29h2v1h-2zM14 29h4v1h-4zM19 29h2v1h-2zM24 29h1v1h-1zM26 29h1v1h-1zM28 29h1v1h-1zM31 29h2v1h-2zM34 29h4v1h-4zM40 29h1v1h-1zM0 30h2v1h-2zM3 30h5v1h-5zM9 30h1v1h-1zM13 30h2v1h-2zM16 30h1v1h-1zM18 30h4v1h-4zM23 30h1v1h-1zM26 30h1v1h-1zM28 30h4v1h-4zM33 30h1v1h-1zM36 30h5v1h-5zM0 31h1v1h-1zM2 31h4v1h-4zM8 31h3v1h-3zM13 31h1v1h-1zM15 31h3v1h-3zM19 31h2v1h-2zM22 31h1v1h-1zM24 31h1v1h-1zM26 31h3v1h-3zM30 31h2v1h-2zM34 31h2v1h-2zM39 31h1v1h-1zM0 32h1v1h-1zM3 32h5v1h-5zM9 32h4v1h-4zM18 32h2v1h-2zM21 32h1v1h-1zM25 32h2v1h-2zM29 32h1v1h-1zM32 32h5v1h-5zM38 32h1v1h-1zM40 32h1v1h-1zM8 33h1v1h-1zM12 33h2v1h-2zM17 33h2v1h-2zM23 33h1v1h-1zM25 33h4v1h-4zM32 33h1v1h-1zM36 33h2v1h-2zM0 34h7v1h-7zM8 34h3v1h-3zM12 34h1v1h-1zM14 34h1v1h-1zM16 34h1v1h-1zM19 34h1v1h-1zM22 34h1v1h-1zM25 34h3v1h-3zM30 34h3v1h-3zM34 34h1v1h-1zM36 34h3v1h-3zM0 35h1v1h-1zM6 35h1v1h-1zM13 35h2v1h-2zM16 35h2v1h-2zM21 35h1v1h-1zM23 35h1v1h-1zM25 35h1v1h-1zM30 35h3v1h-3zM36 35h2v1h-2zM0 36h1v1h-1zM2 36h3v1h-3zM6 36h1v1h-1zM9 36h2v1h-2zM12 36h7v1h-7zM20 36h3v1h-3zM24 36h2v1h-2zM27 36h10v1h-10zM0 37h1v1h-1zM2 37h3v1h-3zM6 37h1v1h-1zM10 37h1v1h-1zM13 37h1v1h-1zM18 37h1v1h-1zM20 37h1v1h-1zM23 37h1v1h-1zM25 37h1v1h-1zM27 37h1v1h-1zM30 37h1v1h-1zM35 37h1v1h-1zM37 37h2v1h-2zM0 38h1v1h-1zM2 38h3v1h-3zM6 38h1v1h-1zM9 38h3v1h-3zM21 38h1v1h-1zM24 38h1v1h-1zM26 38h3v1h-3zM31 38h7v1h-7zM0 39h1v1h-1zM6 39h1v1h-1zM8 39h4v1h-4zM14 39h2v1h-2zM17 39h1v1h-1zM20 39h1v1h-1zM22 39h1v1h-1zM28 39h1v1h-1zM34 39h1v1h-1zM36 39h3v1h-3zM40 39h1v1h-1zM0 40h7v1h-7zM11 40h5v1h-5zM17 40h6v1h-6zM24 40h2v1h-2zM28 40h2v1h-2zM31 40h1v1h-1zM34 40h3v1h-3zM38 40h1v1h-1z"/></svg></div>
+    <div class="cta"><span>סרקו עם המצלמה</span><i></i><span class="en">SCAN</span></div>
+  </div>
+
+  <div class="foot"><span>Ice</span><span>Sauna</span><span>Infrared</span><span>Compression</span><span>Mobility</span></div>
+
+</main>
+<script>
+  if (/[?&]light\b/.test(location.search)) document.body.classList.add('light');
+</script>
+</body>
+</html>
